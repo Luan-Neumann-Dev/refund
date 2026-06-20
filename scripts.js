@@ -4,6 +4,9 @@ const amount = document.getElementById('amount');
 const expense = document.getElementById('expense');
 const category = document.getElementById('category');
 
+// SELECIONA OS ELEMENTOS DA LISTA
+const expenseList = document.querySelector('ul')
+
 // Captura evento de input para formatar o valor.
 amount.oninput = () => {
     // Obtém o valor atual e remove caracteres não numéricos
@@ -39,6 +42,29 @@ form.onsubmit = (event) => {
         category_name: category.options[category.selectedIndex].text,
         amount: amount.value,
         created_at: new Date(),
+    }
+
+    expenseAdd(newExpense)
+}
+
+function expenseAdd(newExpense) {
+    try {
+        //Cria o elemento para adicionar na lista
+        const expenseItem = document.createElement('li')
+        expenseItem.classList.add('expense');
+
+        // Cria o ícone da categoria.
+        const expenseIcon = document.createElement('img');
+        expenseIcon.setAttribute('src', `img/${newExpense.category_id}.svg`)
+        expenseIcon.setAttribute('alt', newExpense.category_name);
+
+        // Adiciona as informações no item.
+        expenseItem.append(expenseIcon)
+        expenseList.append(expenseItem)
+
+    } catch (error) {
+        alert('Não foi possível atualizar a lista de despesas.')
+        console.log(error);
     }
 }
 
