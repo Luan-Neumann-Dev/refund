@@ -91,10 +91,12 @@ function expenseAdd(newExpense) {
 
         // Adiciona as informações na lista;
         expenseList.append(expenseItem)
+        
+        // Limpa os campos
+        formClear()
 
         // Atualiza os totais
         updateTotals()
-
     } catch (error) {
         alert('Não foi possível atualizar a lista de despesas.')
         console.log(error);
@@ -139,4 +141,27 @@ function updateTotals() {
         console.log(error)
         alert('Não foi possível atualizar os totais')
     }
+}
+
+//Evento que caputra o clique nos intes da lista.
+expenseList.addEventListener('click', function(event) {
+    //Verifica se o elemento clicado é o ícone de remover
+    if(event.target.classList.contains('remove-icon')) {
+        // Obtém a li pai do elemento clciado
+        const item = event.target.closest('.expense');
+
+        item.remove()
+    }
+
+    updateTotals();
+})
+
+function formClear() {
+    // Limpa os inputs
+    expense.value = "";
+    category.value = "";
+    amount.value = "";
+
+    // Foca no campo de despesa
+    expense.focus()
 }
