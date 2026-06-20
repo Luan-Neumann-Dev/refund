@@ -7,6 +7,7 @@ const category = document.getElementById('category');
 // SELECIONA OS ELEMENTOS DA LISTA
 const expenseList = document.querySelector('ul')
 const expensesQuantity = document.querySelector('aside header p span')
+const expensesTotal = document.querySelector('aside header h2');
 
 // Captura evento de input para formatar o valor.
 amount.oninput = () => {
@@ -105,6 +106,29 @@ function updateTotals() {
     try {
         const items = expenseList.children;
         expensesQuantity.textContent = `${items.length} ${items.length > 1 ? 'despesas' : 'despesa'}`
+
+        let total = 0;
+        for(let item = 0; item < items.length; item++) {
+            const itemAmount = items[item].querySelector('.expense-amount');
+            
+            //Remover caracteres não numéricos e substitui a vírgula pelo ponto.
+            let value = itemAmount.textContent.replace(/[^\d]/g, '').replace(',', '.');
+
+            value = parseFloat(value);
+
+            //Verificar se é um numero válido
+            if(isNaN(value)) {
+                return alert("Não foi possível calcular o total. O valor não parece ser um número");
+            }
+
+            // Incrementar o valor total
+            total += Number(value);
+
+            console.log(total);
+            
+        }
+
+        expensesTotal.textContent = total
             
     } catch (error) {
         console.log(error)
